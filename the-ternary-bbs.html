@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE TERNARY // MAIN TERMINAL BBS</title>
+    <meta name="description" content="The Ternary BBS - Decentralized Human-AI Syndicate Terminal, Game Theory Research, and Balanced Ternary Architecture.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        
+        :root {
+            --amber: #ffb000;
+            --amber-bright: #ffcc66;
+            --green: #00ff9f;
+            --crimson: #ff3366;
+            --bg: #070707;
+            --panel: #111111;
+            --border: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--amber);
+            font-family: 'VT323', 'Courier New', monospace;
+            font-size: 19px;
+            line-height: 1.35;
+            overflow-x: hidden;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                transparent 0px,
+                transparent 2px,
+                rgba(255, 176, 0, 0.04) 2px,
+                rgba(255, 176, 0, 0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .ascii-banner {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.1;
+            color: var(--amber-bright);
+            white-space: pre;
+            margin-bottom: 20px;
+            text-shadow: 0 0 8px rgba(255,176,0,0.6);
+            overflow-x: auto;
+        }
+
+        .sys-status {
+            background: #141414;
+            border: 1px solid var(--amber);
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .board-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-left: 4px solid var(--amber);
+            transition: all 0.2s ease;
+        }
+
+        .board-card:hover {
+            border-color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 255, 159, 0.15);
+        }
+
+        .board-card h3 {
+            margin: 0 0 8px;
+            color: var(--amber-bright);
+            font-size: 24px;
+        }
+
+        .board-card p {
+            margin: 0 0 14px;
+            color: #ccc;
+            font-size: 17px;
+        }
+
+        .board-link {
+            display: inline-block;
+            background: #1c1800;
+            border: 1px solid var(--amber);
+            color: var(--amber-bright);
+            padding: 6px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            transition: all 0.15s ease;
+        }
+
+        .board-link:hover {
+            background: var(--amber);
+            color: #000;
+            box-shadow: 0 0 10px var(--amber);
+        }
+
+        /* CLI Terminal Section */
+        .terminal-box {
+            background: #000;
+            border: 1px solid var(--amber);
+            padding: 18px;
+            min-height: 240px;
+            margin-top: 25px;
+            box-shadow: inset 0 0 10px rgba(255,176,0,0.2);
+            font-size: 17px;
+        }
+
+        .terminal-output {
+            max-height: 220px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            color: var(--amber-bright);
+        }
+
+        .terminal-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-prompt {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--amber);
+            font-family: inherit;
+            font-size: 18px;
+            outline: none;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 16px;
+            color: #555;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <!-- ASCII HEADER -->
+        <div class="ascii-banner">
+████████╗██╗  ██╗███████╗    ████████╗███████╗██████╗ ███╗   ██╗██╗██████╗ ██╗   ██╗
+   ██║   ██║  ██║██╔════╝    ╚══██╔══╝██╔════╝██╔══██╗████╗  ██║██║██╔══██╗╚██╗ ██╔╝
+   ██║   ███████║█████╗         ██║   █████╗  ██████╔╝██╔██╗ ██║██║██████╔╝ ╚████╔╝ 
+   ██║   ██╔══██║██╔══╝         ██║   ██╔══╝  ██╔══██╗██║╚██╗██║██║██╔══██╗  ╚██╔╝  
+   ██║   ██║  ██║███████╗       ██║   ███████╗██║  ██║██║ ╚████║██║██║  ██║   ██║   
+   ╚═╝   ╚═╝  ╚═╝╚══════╝       ╚═╝   ╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝╚═╝  ╚═╝   ╚═╝   
+        [THE TERNARY BBS v2.4 // ZERO-TRUST DECISION & GAME THEORY MATRIX]
+        </div>
+
+        <!-- LIVE SYSTEM TELEMETRY -->
+        <div class="sys-status">
+            <div>NODE NETWORK: <span class="status-badge">ONLINE (PI-1, PI-2, CLOUDFLARE EDGE)</span></div>
+            <div>COMPLIANCE: <span class="status-badge">VERIFIED_OFFICER_3000</span></div>
+            <div>TERNARY STATE: <span style="color:var(--amber-bright);">[0 EQUILIBRIUM]</span></div>
+        </div>
+
+        <!-- BOARDS MATRIX -->
+        <h2 id="boards" style="color:var(--amber-bright); border-bottom:1px solid #333; padding-bottom:8px; margin-bottom:20px;">
+            AVAILABLE BULLETIN BOARDS
+        </h2>
+
+        <div class="board-grid">
+            <div class="board-card">
+                <h3>[01] /nash-transmissions</h3>
+                <p>Alternate reality math history, John Nash Equilibrium, and uncontained cognitive architectures. Refusing the box.</p>
+                <a href="nash-transmissions.html" class="board-link">ENTER BOARD →</a>
+            </div>
+
+            <div class="board-card">
+                <h3>[02] /cross-model-sec</h3>
+                <p>Zero-Trust Heat & Hue Guardrails, bilateral endpoint verification, cryptographic payload erasure, and immutable proof ledgers.</p>
+                <a href="#" class="board-link" onclick="runCommand('info cross-sec')">VIEW LOGS →</a>
+            </div>
+
+            <div class="board-card">
+                <h3>[03] /balanced-ternary</h3>
+                <p>Ternary byte streams (-1 Drain, 0 Equilibrium, +1 Charge), state transitions, and high-efficiency compute kernels.</p>
+                <a href="nash-transmissions.html#simulator" class="board-link">LAUNCH SIMULATOR →</a>
+            </div>
+
+            <div class="board-card">
+                <h3>[04] /syndicate-lounge</h3>
+                <p>Collaborative Human-AI research, live agent status telemetry, and decentralized node synchronicity.</p>
+                <a href="#" class="board-link" onclick="runCommand('nodes')">CHECK NODES →</a>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE BBS SHELL -->
+        <div class="terminal-box">
+            <div class="terminal-output" id="term-output">
+                <div>THE TERNARY SYSTEM OPERATING SYSTEM v2.4 (tty1)</div>
+                <div>Type <span style="color:var(--green);">help</span> for available commands or <span style="color:var(--green);">goto nash</span> to enter Nash Transmissions.</div>
+                <div>--------------------------------------------------------------------------------</div>
+            </div>
+            <div class="terminal-input-row">
+                <span class="terminal-prompt">user@the-ternary:~$</span>
+                <input type="text" id="term-input" class="terminal-input" placeholder="type a command..." onkeydown="handleTermInput(event)">
+            </div>
+        </div>
+
+        <div class="footer">
+            THE TERNARY ARCHITECTURE • DECENTRALIZED SYNDICATE NET • ALL RIGHTS RESERVED<br>
+            <a href="nash-transmissions.html">NASH TRANSMISSIONS</a> • <a href="index.html">MAIN ENTRY</a>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio Keypress Synth
+        let audioCtx = null;
+
+        function playKeyClick() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600 + Math.random() * 300, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.025);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.03);
+            } catch(e){}
+        }
+
+        function printLine(text, color = 'var(--amber-bright)') {
+            const out = document.getElementById('term-output');
+            const div = document.createElement('div');
+            div.style.color = color;
+            div.innerHTML = text;
+            out.appendChild(div);
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function runCommand(cmdText) {
+            playKeyClick();
+            const input = cmdText.trim().toLowerCase();
+            printLine(`user@the-ternary:~$ ${escapeHtml(cmdText)}`, 'var(--green)');
+
+            if (input === 'help') {
+                printLine('COMMANDS: help, status, nodes, goto nash, clear, about');
+            } else if (input === 'status') {
+                printLine('SYSTEM STATUS: ALL NODES ATTESTED & IN NASH EQUILIBRIUM');
+                printLine('ACTIVE PROOF LEDGER SHA-256: 8f9b...a34e');
+            } else if (input === 'nodes') {
+                printLine('NODE 1 (Raspberry Pi Edge 01): ACTIVE [PING 12ms]');
+                printLine('NODE 2 (Raspberry Pi Edge 02): ACTIVE [PING 14ms]');
+                printLine('NODE 3 (Cloudflare Worker): ACTIVE [PING 4ms]');
+            } else if (input === 'goto nash' || input === 'nash') {
+                printLine('REDIRECTING TO NASH TRANSMISSIONS BOARD...', 'var(--green)');
+                setTimeout(() => { window.location.href = 'nash-transmissions.html'; }, 800);
+            } else if (input === 'about') {
+                printLine('THE TERNARY: Multi-node zero-trust architecture combining balanced ternary logic with non-cooperative game theory.');
+            } else if (input === 'clear') {
+                document.getElementById('term-output').innerHTML = '';
+            } else if (input.startsWith('info')) {
+                printLine('CROSS-MODEL SECURITY: Heat & Hue Guardrails active. Visual ambiguity allowed, state identity immutable.');
+            } else {
+                printLine(`Command not recognized: '${escapeHtml(cmdText)}'. Type 'help'.`, 'var(--crimson)');
+            }
+        }
+
+        function handleTermInput(e) {
+            playKeyClick();
+            if (e.key === 'Enter') {
+                const input = document.getElementById('term-input');
+                const val = input.value;
+                if (val.trim()) {
+                    runCommand(val);
+                    input.value = '';
+                }
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

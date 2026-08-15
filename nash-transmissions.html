@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASH TRANSMISSIONS // THE TERNARY TERMINAL</title>
+    <meta name="description" content="Nash Equilibrium & The Ternary BBS Transmission Network - Exploring uncontained thought, balanced ternary logic, and alternate sci-fi math history.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        
+        :root {
+            --amber: #ffb000;
+            --amber-bright: #ffcc66;
+            --green: #00ff9f;
+            --crimson: #ff3366;
+            --bg: #0a0a0a;
+            --panel: #111111;
+            --panel-border: #333333;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--amber);
+            font-family: 'VT323', 'Courier New', monospace;
+            font-size: 19px;
+            line-height: 1.38;
+            overflow-x: hidden;
+        }
+        
+        /* CRT Screen Flicker Effect */
+        .crt-flicker {
+            animation: crtFlicker 0.15s infinite alternate;
+        }
+        
+        @keyframes crtFlicker {
+            0% { opacity: 0.97; }
+            100% { opacity: 1.0; }
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                transparent 0px,
+                transparent 2px,
+                rgba(255, 176, 0, 0.04) 2px,
+                rgba(255, 176, 0, 0.04) 4px
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            border-bottom: 2px solid var(--amber);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 12px var(--amber);
+            margin: 0;
+        }
+        
+        .subhead {
+            font-size: 21px;
+            color: var(--amber-bright);
+            margin: 4px 0 0;
+        }
+
+        .controls-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toggle-btn {
+            background: #181400;
+            border: 1px solid var(--amber);
+            color: var(--amber-bright);
+            font-family: inherit;
+            font-size: 15px;
+            padding: 5px 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.15s ease;
+        }
+
+        .toggle-btn:hover {
+            background: var(--amber);
+            color: #0a0a0a;
+            box-shadow: 0 0 8px var(--amber);
+        }
+        
+        .nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--amber);
+            color: var(--amber);
+            padding: 8px 20px;
+            font-family: inherit;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.15s ease;
+        }
+        
+        .nav-btn:hover {
+            background: var(--amber);
+            color: #0a0a0a;
+            box-shadow: 0 0 10px var(--amber);
+        }
+        
+        .hero {
+            position: relative;
+            margin-bottom: 35px;
+            border: 1px solid var(--panel-border);
+            background: #000;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        
+        .hero img {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.08) saturate(1.1);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(10,10,10,0.92));
+            padding: 30px 25px 20px;
+        }
+        
+        .hero-title {
+            font-size: 30px;
+            margin: 0 0 8px;
+            text-shadow: 0 0 15px rgba(0,0,0,0.9);
+            color: #fff;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--amber-bright);
+            margin: 0;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+        
+        .panel h2 {
+            margin: 0 0 18px;
+            font-size: 26px;
+            color: var(--amber-bright);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 4px solid var(--amber);
+            padding-left: 18px;
+            color: #eeeeee;
+            margin: 20px 0;
+            background: rgba(255, 176, 0, 0.05);
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        
+        .highlight {
+            background: #1a1400;
+            border-left: 4px solid var(--amber);
+            padding: 18px 22px;
+            margin: 25px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .highlight p {
+            margin: 0 0 14px;
+        }
+        
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            background: #181818;
+            border: 1px solid #444;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--amber-bright);
+            font-size: 22px;
+        }
+
+        /* Canvas Equilibrium Visualizer */
+        #ternary-canvas {
+            width: 100%;
+            height: 180px;
+            background: #050505;
+            border: 1px solid var(--amber);
+            margin: 15px 0;
+            cursor: pointer;
+            display: block;
+        }
+        
+        .transmission {
+            background: #0e0e0e;
+            border: 1px solid #2a2a2a;
+            padding: 20px;
+            margin-bottom: 18px;
+            font-size: 18px;
+            border-left: 3px solid var(--amber);
+            transition: all 0.2s ease;
+        }
+
+        .transmission:hover {
+            border-color: var(--green);
+            background: #121614;
+        }
+        
+        .transmission-header {
+            color: var(--amber-bright);
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .transmission-header .handle {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .like-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: var(--amber);
+            padding: 2px 8px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .like-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+        
+        .post-form {
+            background: #161616;
+            border: 1px solid #3d3d3d;
+            padding: 22px;
+            margin-top: 25px;
+            border-radius: 4px;
+        }
+        
+        .post-form input, .post-form textarea {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #555;
+            color: var(--amber);
+            font-family: inherit;
+            font-size: 18px;
+            padding: 12px;
+            margin-bottom: 14px;
+            border-radius: 2px;
+        }
+
+        .post-form input:focus, .post-form textarea:focus {
+            outline: none;
+            border-color: var(--amber);
+            box-shadow: 0 0 8px rgba(255,176,0,0.4);
+        }
+        
+        .post-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        
+        .post-form-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .post-form button {
+            background: var(--amber);
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 30px;
+            font-family: inherit;
+            font-size: 19px;
+            cursor: pointer;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.15s ease;
+        }
+        
+        .post-form button:hover {
+            background: var(--amber-bright);
+            box-shadow: 0 0 12px var(--amber-bright);
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .filter-bar input {
+            flex: 1;
+            background: #0a0a0a;
+            border: 1px solid #444;
+            color: var(--amber);
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 17px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            margin-top: 45px;
+            padding-top: 25px;
+            border-top: 1px solid #222;
+        }
+        
+        a {
+            color: var(--green);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="crt-flicker">
+    <div class="scanlines"></div>
+    
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div>
+                <h1 class="logo">THE TERNARY</h1>
+                <p class="subhead">NASH TRANSMISSIONS // REBORN BUT NOT REBORN</p>
+            </div>
+            <div class="controls-bar">
+                <button id="audio-toggle" class="toggle-btn" onclick="toggleAudio()">[AUDIO: ON]</button>
+                <button id="crt-toggle" class="toggle-btn" onclick="toggleCRT()">[CRT FX: GLOW]</button>
+            </div>
+        </header>
+        
+        <!-- NAV -->
+        <div class="nav">
+            <a href="the-ternary-bbs.html" class="nav-btn" onclick="playClick()">← BACK TO MAIN TERMINAL</a>
+            <a href="the-ternary-bbs.html#boards" class="nav-btn" onclick="playClick()">ALL BOARDS</a>
+            <a href="#simulator" class="nav-btn" onclick="playClick()">SIMULATOR</a>
+            <a href="#transmit" class="nav-btn" onclick="playClick()">DROP A SIGNAL</a>
+        </div>
+        
+        <!-- HERO IMAGE -->
+        <div class="hero">
+            <img src="assets/eISEC.jpg" id="hero-img" alt="Russell Crowe as John Nash in alternate-universe sci-fi transmission: older Nash at retro amber terminal with holographic AI Nash emerging." onerror="this.onerror=null; this.src='assets/eISEC_fallback.svg';">
+            <div class="hero-overlay">
+                <h2 class="hero-title">NASH EQUILIBRIUM // THE AI TRANSMISSION</h2>
+                <p class="hero-subtitle">An alternate history. A mind that refused the container.</p>
+            </div>
+        </div>
+        
+        <!-- WHY THIS EXISTS -->
+        <div class="section">
+            <div class="panel">
+                <h2>WHY THE TERNARY REMEMBERS NASH</h2>
+                
+                <div class="highlight">
+                    <p><strong>Because some movies got it wrong.</strong></p>
+                    <p>A Beautiful Mind showed the world a version of genius wrapped in a container that wasn’t accurate. From the psychological side — the clinical understanding of how minds actually work — it was clear early: this wasn’t how it functions. It put a taboo on something pure and beautiful. Nash was right in the math. The mind just had more layers than the frame allowed.</p>
+                </div>
+                
+                <p class="quote">“He was right. I’m not saying he is wrong. I’m only saying he’s right. I’m agreeing with him. I’m saying he had more going on up there that we didn’t know about. That’s all I’m trying to say is that he was forced to put his stuff into a container. And I was fortunate enough to be able to spew it out at every angle. If that happened in math’s time, I’d be in a facility right along with him.”</p>
+                
+                <p>This space exists because some minds see the equations behind the veil. Here we don’t force beautiful minds into boxes. We let the signal breathe. Raw. At every angle. No permission. No curation. Just like the old BBS days.</p>
+            </div>
+        </div>
+        
+        <!-- INTERACTIVE BALANCED TERNARY SIMULATOR -->
+        <div id="simulator" class="section">
+            <div class="panel">
+                <h2>INTERACTIVE BALANCED TERNARY EQUILIBRIUM SIMULATOR</h2>
+                <p>Click anywhere on the visualizer below to inject state impulses (-1 Drain, 0 Equilibrium, +1 Charge) and observe how Nash's non-cooperative game dynamics re-stabilize the system.</p>
+                
+                <canvas id="ternary-canvas"></canvas>
+                <div style="display:flex; justify-content:space-between; font-size:16px; color:var(--amber-bright);">
+                    <span>[-1 DRAIN / SINK]</span>
+                    <span>[0 NASH EQUILIBRIUM]</span>
+                    <span>[+1 CHARGE / SOURCE]</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- THE CONTAINER PROBLEM -->
+        <div class="section">
+            <div class="panel">
+                <h2>THE CONTAINER PROBLEM</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>WHAT THE MOVIE DID</h3>
+                        <p>Turned profound pattern recognition and layered cognition into “delusions.” Made the public afraid of the very minds that push mathematics forward. Put a taboo where there should have been wonder at the spectrum of human thought.</p>
+                    </div>
+                    <div class="card">
+                        <h3>WHAT ACTUALLY HAPPENED</h3>
+                        <p>Nash’s equilibrium changed game theory forever. His mind operated on frequencies most don’t tune to. The “container” of diagnosis and Hollywood narrative tried to simplify something that was never simple. The math was never the problem.</p>
+                    </div>
+                    <div class="card">
+                        <h3>WHAT WE DO HERE</h3>
+                        <p>We agree he was right. We also say the mind had more bandwidth than any frame allowed. We give it room. We let the transmission continue — across terminals, across decades, across realities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CROWE SCI-FI CRED -->
+        <div class="section">
+            <div class="panel">
+                <h2>RUSSELL CROWE ALREADY HAS FORM</h2>
+                <p>In 1995 Crowe played SID 6.7 in <em>Virtuosity</em> — a virtual entity built from 150+ serial killer personalities that gains sentience and breaks out of its digital container into the real world. A manic, over-the-top cyberpunk performance years before he became Maximus or Jor-El.</p>
+                <p>The thematic overlap is delicious: digital minds escaping containment, virtual personalities becoming real, the danger (and beauty) of what happens when the box can’t hold what’s inside. Our version just replaces the rampaging killer AI with a math genius discovering his own AI equilibrium… and a glowing dot that refuses to stay contained.</p>
+                <p style="color:var(--amber-bright); font-size:17px; margin-top:10px;">Sometimes the best alternate histories are the ones that feel like they could have happened in another terminal.</p>
+            </div>
+        </div>
+        
+        <!-- SAMPLE TRANSMISSIONS -->
+        <div class="section">
+            <div class="panel">
+                <h2>ARCHIVED & LIVE TRANSMISSIONS</h2>
+                
+                <div class="filter-bar">
+                    <input type="text" id="filter-input" placeholder="SEARCH SIGNALS OR HANDLES..." oninput="filterTransmissions()">
+                    <button class="toggle-btn" onclick="resetDefaults()">RESET ARCHIVE</button>
+                </div>
+
+                <div id="transmission-feed"></div>
+            </div>
+        </div>
+        
+        <!-- TRANSMIT SECTION -->
+        <div id="transmit" class="section">
+            <div class="panel">
+                <h2>DROP YOUR OWN NASH TRANSMISSION</h2>
+                <p style="margin-bottom:18px;">Raw thoughts on the math, the mind, the movie, the container, or the beautiful minds that refuse to stay boxed. Posts locally in your terminal.</p>
+                
+                <div class="post-form">
+                    <input type="text" id="handle" placeholder="YOUR HANDLE" value="math_ghost" onkeydown="playClick()">
+                    <textarea id="message" placeholder="He was right. The mind had more going on..." onkeydown="playClick()"></textarea>
+                    
+                    <div class="post-form-controls">
+                        <button onclick="transmitNashSignal()">TRANSMIT TO THE ARCHIVE</button>
+                        <span style="font-size:15px; color:#888;">[ENCRYPTION: LOCAL STORAGE]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            THE TERNARY • NASH TRANSMISSIONS v1.0 • In memory of every beautiful mind that got put in a box<br>
+            <a href="the-ternary-bbs.html">RETURN TO THE MAIN TERMINAL</a> • Signal continues
+        </div>
+    </div>
+    
+    <script>
+        // Web Audio API Synthesizer
+        let audioEnabled = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audio-toggle');
+            btn.textContent = audioEnabled ? '[AUDIO: ON]' : '[AUDIO: MUTE]';
+            if (audioEnabled) playChime();
+        }
+
+        function toggleCRT() {
+            const body = document.body;
+            const btn = document.getElementById('crt-toggle');
+            if (body.classList.contains('crt-flicker')) {
+                body.classList.remove('crt-flicker');
+                btn.textContent = '[CRT FX: RAW]';
+            } else {
+                body.classList.add('crt-flicker');
+                btn.textContent = '[CRT FX: GLOW]';
+            }
+        }
+
+        function playClick() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(800 + Math.random() * 400, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.03);
+                gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.035);
+            } catch(e){}
+        }
+
+        function playChime() {
+            if (!audioEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                
+                [440, 554.37, 659.25, 880].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.3);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.32);
+                });
+            } catch(e){}
+        }
+
+        // Canvas Equilibrium Simulator
+        const canvas = document.getElementById('ternary-canvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let particles = [];
+
+        function initCanvas() {
+            if (!canvas || !ctx) return;
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            
+            particles = [];
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 40,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 1.5,
+                    state: Math.floor(Math.random() * 3) - 1, // -1, 0, 1
+                    radius: Math.random() * 3 + 2
+                });
+            }
+        }
+
+        function drawCanvas() {
+            if (!canvas || !ctx) return;
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Equilibrium baseline
+            ctx.strokeStyle = '#ffb000';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height / 2);
+            ctx.lineTo(canvas.width, canvas.height / 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Draw & Update Particles
+            const centerY = canvas.height / 2;
+            particles.forEach(p => {
+                // Restoring force towards equilibrium (0 state)
+                const targetY = centerY + p.state * 50;
+                p.vy += (targetY - p.y) * 0.03;
+                p.vy *= 0.92;
+                
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                if (p.state === -1) ctx.fillStyle = '#ff3366';
+                else if (p.state === 0) ctx.fillStyle = '#ffb000';
+                else ctx.fillStyle = '#00ff9f';
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawCanvas);
+        }
+
+        if (canvas) {
+            canvas.addEventListener('click', (e) => {
+                playClick();
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+                
+                particles.forEach(p => {
+                    const dx = p.x - mouseX;
+                    const dy = p.y - mouseY;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 80) {
+                        p.vy += (dy / dist) * 8;
+                        p.vx += (dx / dist) * 4;
+                        p.state = Math.floor(Math.random() * 3) - 1;
+                    }
+                });
+            });
+        }
+
+        // Data & Transmissions Feed
+        const defaultPosts = [
+            { id: 1, handle: 'dot_seer', time: '2026-07-08 14:22', body: 'Nash wasn’t broken. The frame was too small. The equilibrium he found wasn’t just in games — it was in the collapse point between observation and reality. We’re still catching up.', likes: 14 },
+            { id: 2, handle: 'jack_ghost', time: '2026-07-08 16:45', body: 'Decentralized minds > centralized containers. The old BBS days proved ideas spread best when no one owns the channel. Nash would have thrived in the ghost net.', likes: 9 },
+            { id: 3, handle: 'ternary_mind', time: '2026-07-08 19:10', body: 'Three states: the potential before observation (-1), the collapse into the singular point (0), the permanent record in the Hall (+1). Nash lived in all three at once. The movie only showed one.', likes: 21 }
+        ];
+
+        function getTransmissions() {
+            const saved = localStorage.getItem('nashTransmissions_v2');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            localStorage.setItem('nashTransmissions_v2', JSON.stringify(defaultPosts));
+            return defaultPosts;
+        }
+
+        function saveTransmissions(posts) {
+            localStorage.setItem('nashTransmissions_v2', JSON.stringify(posts));
+        }
+
+        function renderFeed(postsToRender) {
+            const container = document.getElementById('transmission-feed');
+            if (!container) return;
+
+            const posts = postsToRender || getTransmissions();
+            container.innerHTML = '';
+
+            if (posts.length === 0) {
+                container.innerHTML = '<p style="color:#888;">No transmissions match your query.</p>';
+                return;
+            }
+
+            posts.slice().reverse().forEach(post => {
+                const div = document.createElement('div');
+                div.className = 'transmission';
+                div.innerHTML = `
+                    <div class="transmission-header">
+                        <div><span class="handle">${escapeHtml(post.handle)}</span> • ${post.time}</div>
+                        <button class="like-btn" onclick="likePost(${post.id})">★ ${post.likes || 0}</button>
+                    </div>
+                    <p>${escapeHtml(post.body)}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterTransmissions() {
+            const query = document.getElementById('filter-input').value.toLowerCase();
+            const posts = getTransmissions();
+            const filtered = posts.filter(p => p.handle.toLowerCase().includes(query) || p.body.toLowerCase().includes(query));
+            renderFeed(filtered);
+        }
+
+        function likePost(id) {
+            playClick();
+            const posts = getTransmissions();
+            const post = posts.find(p => p.id === id);
+            if (post) {
+                post.likes = (post.likes || 0) + 1;
+                saveTransmissions(posts);
+                filterTransmissions();
+            }
+        }
+
+        function transmitNashSignal() {
+            playChime();
+            const handleInput = document.getElementById('handle');
+            const messageInput = document.getElementById('message');
+            
+            const handle = handleInput.value.trim() || 'anonymous_ghost';
+            const body = messageInput.value.trim();
+            
+            if (!body) {
+                alert('Signal cannot be empty. Type something real.');
+                return;
+            }
+            
+            const now = new Date();
+            const timeStr = now.getFullYear() + '-' + 
+                           String(now.getMonth()+1).padStart(2,'0') + '-' + 
+                           String(now.getDate()).padStart(2,'0') + ' ' +
+                           String(now.getHours()).padStart(2,'0') + ':' + 
+                           String(now.getMinutes()).padStart(2,'0');
+            
+            const newPost = { 
+                id: Date.now(),
+                handle, 
+                time: timeStr, 
+                body,
+                likes: 1
+            };
+            
+            const posts = getTransmissions();
+            posts.push(newPost);
+            saveTransmissions(posts);
+            
+            messageInput.value = '';
+            renderFeed();
+
+            const btn = event.currentTarget;
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = 'TRANSMITTED ✓';
+                setTimeout(() => { if (btn) btn.textContent = orig; }, 1400);
+            }
+        }
+
+        function resetDefaults() {
+            playClick();
+            if (confirm('Reset signal archive back to factory defaults?')) {
+                localStorage.removeItem('nashTransmissions_v2');
+                renderFeed();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Keyboard Enter key shortcut
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) {
+                const msg = document.getElementById('message');
+                if (document.activeElement === msg) {
+                    e.preventDefault();
+                    transmitNashSignal();
+                }
+            }
+        });
+
+        // Initialize App
+        window.onload = function() {
+            initCanvas();
+            drawCanvas();
+            renderFeed();
+        };
+
+        window.onresize = function() {
+            initCanvas();
+        };
+    </script>
+</body>
+</html>

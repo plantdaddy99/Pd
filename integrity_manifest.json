@@ -1,0 +1,18 @@
+{
+  "index.html": {
+    "sha256": "7fd5ac4b40411f22347172399df1208a38fa44dfa0af0a3b003b33d6fdcaf72b",
+    "size_bytes": 671
+  },
+  "the-ternary-bbs.html": {
+    "sha256": "d5f90df801ad55ec1e5194b77876f17739b595524aa19d5b9831cc132a1ab719",
+    "size_bytes": 13251
+  },
+  "nash-transmissions.html": {
+    "sha256": "70fc99d3c2dbaee5ccbbe106d03726df1ed5b7db8e5bf1d0d84e01a81723e5d6",
+    "size_bytes": 30391
+  },
+  "assets/eISEC_fallback.svg": {
+    "sha256": "6b806b78b95e0fb44d8772538ca4a4245ad8b0e4f003dc535ccbf5c7ff226d4b",
+    "size_bytes": 4251
+  }
+}
